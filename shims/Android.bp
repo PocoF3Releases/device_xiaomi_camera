@@ -13,3 +13,19 @@ cc_library_shared {
         "libutils",
     ],
 }
+
+cc_library_shared {
+    name: "libcamera_jpegutil_jni.xiaomi",
+    compile_multilib: "64",
+    srcs: ["camera_jpeg.cpp"],
+    header_libs: ["jni_headers"],
+    shared_libs: [
+        "libandroid",
+        "libnativewindow",
+    ],
+}
+
+cc_test_host {
+    name: "miui_camera_jpeg_blob_test",
+    srcs: ["jpeg_blob_test.cpp"],
+}
