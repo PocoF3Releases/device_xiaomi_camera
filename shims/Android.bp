@@ -1,4 +1,15 @@
-cc_library {
+cc_library_shared {
     name: "libgui_camera_shim",
-    srcs: ["libgui_camera_shim.c"],
+    compile_multilib: "64",
+    srcs: [
+        "camera_surface.cpp",
+        "libgui_camera_shim.c",
+    ],
+    header_libs: ["jni_headers"],
+    shared_libs: [
+        "libandroid_runtime",
+        "libgui",
+        "liblog",
+        "libutils",
+    ],
 }
