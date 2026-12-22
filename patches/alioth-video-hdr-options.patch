@@ -1,0 +1,32 @@
+--- a/smali_classes7/com/android/camera/fragment/settings/CameraPreferenceFragment.smali
++++ b/smali_classes7/com/android/camera/fragment/settings/CameraPreferenceFragment.smali
+@@ -1861,9 +1861,10 @@
+ 
+     move-result-object v1
+ 
+-    iget-boolean v2, v1, Ld/c/a/a5;->a:Z
++    # The Alioth HAL records 8 bit BT.709 with HLG or Dolby Vision selected.
++    const/4 v2, 0x0
+ 
+-    const/4 v2, 0x1
++    if-eqz v2, :cond_hlg
+ 
+     const v5, 0x7f050052
+ 
+@@ -1885,6 +1886,7 @@
+ 
+     invoke-virtual {p0, v2, v3, v1}, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->de(Landroidx/preference/PreferenceGroup;Ljava/lang/String;Ld/c/a/a5;)V
+ 
++    :cond_hlg
+     iget-object v1, p0, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->G8:Ld/c/a/h6/n5/n;
+ 
+     invoke-virtual {v1}, Ld/c/a/h6/n5/n;->k()Ld/c/a/a5;
+@@ -1922,7 +1924,7 @@
+ 
+     move-result-object v1
+ 
+-    iget-boolean v2, v1, Ld/c/a/a5;->a:Z
++    const/4 v2, 0x0
+ 
+     if-eqz v2, :cond_4
+ 

@@ -96,6 +96,16 @@ CHIEISV3 missing-output and EIS-margin errors. All eight installed DEX files
 matched the previous vendor APK. The correction was assembled and the APK
 passed 16 KiB zip alignment checks; corrected device output is not yet verified.
 
+`patches/alioth-portrait-session.patch` keeps the mod's "Portrait mode fix" off
+and removes its switch. With it on, which was the default, the HAL rejects the
+portrait session and the app retries forever. Each retry leaks 60 to 90 MB in
+the camera provider until Android runs out of memory.
+
+`patches/alioth-video-hdr-options.patch` hides HLG and Dolby Vision. The HAL has
+no HDR video mode and records 8-bit BT.709 with either of them selected.
+
+`patches/alioth-front-1080p60.patch` offers 1080p60 on the front camera.
+
 Extraction applies the patch through the existing `apktool_patch('patches')`
 step. The corresponding aligned APK is maintained in `vendor/xiaomi/camera`;
 ROM packaging signs it with the platform certificate. No ROM build was run.

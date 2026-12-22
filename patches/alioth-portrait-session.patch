@@ -1,0 +1,75 @@
+--- a/smali_classes7/com/android/camera/fragment/settings/LabSettingFragment.smali
++++ b/smali_classes7/com/android/camera/fragment/settings/LabSettingFragment.smali
+@@ -1430,20 +1430,6 @@
+ 
+     invoke-virtual {v1, v0}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+ 
+-    const v5, 0x7f050076
+-
+-    const v6, 0x7f130d42
+-
+-    const v7, 0x7f130d43
+-
+-    const-string v4, "pref_portraitfix"
+-
+-    move-object v2, p0
+-
+-    move-object v3, v0
+-
+-    invoke-virtual/range {v2 .. v7}, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->addCheckBoxPreference(Landroidx/preference/PreferenceGroup;Ljava/lang/String;III)Landroidx/preference/CheckBoxPreference;
+-
+     const v5, 0x7f050089
+ 
+     const v6, 0x7f130da3
+--- a/smali_classes7/com/android/camera/fragment/settings/UniversalSettingFragment.smali
++++ b/smali_classes7/com/android/camera/fragment/settings/UniversalSettingFragment.smali
+@@ -1327,20 +1327,6 @@
+ 
+     invoke-virtual/range {v2 .. v7}, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->addCheckBoxPreference(Landroidx/preference/PreferenceGroup;Ljava/lang/String;III)Landroidx/preference/CheckBoxPreference;
+ 
+-    const v5, 0x7f050076
+-
+-    const v6, 0x7f130d42
+-
+-    const v7, 0x7f130d43
+-
+-    const-string v4, "pref_portraitfix"
+-
+-    move-object v2, p0
+-
+-    move-object v3, v0
+-
+-    invoke-virtual/range {v2 .. v7}, Lcom/android/camera/fragment/settings/BasePreferenceFragment;->addCheckBoxPreference(Landroidx/preference/PreferenceGroup;Ljava/lang/String;III)Landroidx/preference/CheckBoxPreference;
+-
+     const v5, 0x7f050089
+ 
+     const v6, 0x7f130da3
+--- a/smali_classes7/modify/CameraSettingsLayoutOptions.smali
++++ b/smali_classes7/modify/CameraSettingsLayoutOptions.smali
+@@ -208,23 +208,10 @@
+ .end method
+ 
+ .method public static isPortraitFix()Z
+-    .locals 3
+-
+-    invoke-static {}, Lcom/android/camera/data/DataRepository;->dataItemGlobal()Lcom/android/camera/data/data/global/DataItemGlobal;
+-
+-    move-result-object v0
+-
+-    const v1, 0x7f050076
+-
+-    invoke-static {v1}, Lcom/android/camera/CameraSettings;->z(I)Z
+-
+-    move-result v1
+-
+-    const-string/jumbo v2, "pref_portraitfix"
+-
+-    invoke-virtual {v0, v2, v1}, Lcom/android/camera/data/data/DataItemBase;->getBoolean(Ljava/lang/String;Z)Z
++    .locals 1
+ 
+-    move-result v0
++    # Alioth cannot configure the reduced portrait session this option selects.
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method

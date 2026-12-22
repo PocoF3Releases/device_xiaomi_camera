@@ -1,0 +1,18 @@
+--- a/smali_classes7/com/mi/device/Alioth.smali
++++ b/smali_classes7/com/mi/device/Alioth.smali
+@@ -62,6 +62,15 @@
+     return p0
+ .end method
+ 
++.method public enableFront1080p60()Z
++    .locals 1
++
++    # Listed by the HAL's custom frame rate table and recorded at 60 fps.
++    const/4 v0, 0x1
++
++    return v0
++.end method
++
+ .method public enableMultiframeInManualMode()Ljava/lang/String;
+     .locals 0
+ 
