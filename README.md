@@ -110,6 +110,10 @@ no HDR video mode and records 8-bit BT.709 with either of them selected.
 Professional photo mode. The app already supports the lens there but hides its
 button. Professional video keeps UW and W.
 
+`patches/alioth-slow-motion-960.patch` lets 960fps slow motion finish. With
+Google Photos as the gallery the file is written slowed down, so the recorder
+reached the two second limit after 0.25 s and the app never left recording.
+
 Extraction applies the patch through the existing `apktool_patch('patches')`
 step. The corresponding aligned APK is maintained in `vendor/xiaomi/camera`;
 ROM packaging signs it with the platform certificate. No ROM build was run.

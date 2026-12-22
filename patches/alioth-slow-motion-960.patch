@@ -1,0 +1,57 @@
+--- a/smali/d/c/a/q6/k8$c.smali
++++ b/smali/d/c/a/q6/k8$c.smali
+@@ -82,6 +82,12 @@
+ 
+     iget-object p0, p0, Ld/c/a/q6/k8$c;->a:Ld/c/a/q6/k8;
+ 
++    # The recorder has already stopped. Slow motion gets here in less than the
++    # one second minimum, so mark it like the size limit does.
++    const/4 v0, 0x1
++
++    invoke-static {p0, v0}, Ld/c/a/q6/k8;->rm(Ld/c/a/q6/k8;Z)Z
++
+     const/4 v0, 0x0
+ 
+     invoke-virtual {p0, v0}, Ld/c/a/q6/k8;->gm(Z)V
+--- a/smali_classes2/d/c/a/q6/w8/u0.smali
++++ b/smali_classes2/d/c/a/q6/w8/u0.smali
+@@ -2048,6 +2048,39 @@
+ 
+     iget v4, v4, Ld/c/a/q6/w8/y0;->b:I
+ 
++    # The limit is in real time, but the recorder counts slowed down time when
++    # the file plays back slowly by itself (Google Photos). Scale it to match.
++    invoke-static {}, Lcom/mi/config/DataItemFeature;->l2()Lcom/mi/config/DataItemFeature;
++
++    move-result-object v5
++
++    invoke-virtual {v5}, Lcom/mi/config/DataItemFeature;->y2()Z
++
++    move-result v5
++
++    if-eqz v5, :cond_real_time_limit
++
++    iget-object v5, v0, Ld/c/a/q6/w8/u0;->g:Ld/c/a/q6/w8/y0;
++
++    iget-object v6, v5, Ld/c/a/q6/w8/y0;->i:Ljava/lang/String;
++
++    invoke-static {v6}, Ld/c/a/q6/w8/v0;->Np(Ljava/lang/String;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_real_time_limit
++
++    iget v6, v5, Ld/c/a/q6/w8/y0;->g:I
++
++    mul-int/2addr v4, v6
++
++    invoke-virtual {v5}, Ld/c/a/q6/w8/y0;->g()I
++
++    move-result v5
++
++    div-int/2addr v4, v5
++
++    :cond_real_time_limit
+     invoke-virtual {v2, v4}, Ld/c/a/q6/w8/r0$a;->k(I)Ld/c/a/q6/w8/r0$a;
+ 
+     move-object/from16 v4, p1
