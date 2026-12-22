@@ -106,6 +106,10 @@ no HDR video mode and records 8-bit BT.709 with either of them selected.
 
 `patches/alioth-front-1080p60.patch` offers 1080p60 on the front camera.
 
+`patches/alioth-pro-macro.patch` adds the macro lens (M) next to UW and W in
+Professional photo mode. The app already supports the lens there but hides its
+button. Professional video keeps UW and W.
+
 Extraction applies the patch through the existing `apktool_patch('patches')`
 step. The corresponding aligned APK is maintained in `vendor/xiaomi/camera`;
 ROM packaging signs it with the platform certificate. No ROM build was run.
