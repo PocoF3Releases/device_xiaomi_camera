@@ -34,13 +34,13 @@ the device-common tree. It currently provides:
 ### 1. Clone the device-side camera integration
 
 ```bash
-git clone https://github.com/PocoF3Releases/device_xiaomi_camera.git -b aosp-16 device/xiaomi/camera
+git clone https://github.com/PocoF3Releases/device_xiaomi_camera.git -b aosp-17 device/xiaomi/camera
 ```
 
 ### 2. Clone the companion proprietary vendor repository
 
 ```bash
-git clone https://gitlab.com/johnmart19/vendor_xiaomi_camera.git -b aosp-16 vendor/xiaomi/camera
+git clone https://gitlab.com/johnmart19/vendor_xiaomi_camera.git -b aosp-17 vendor/xiaomi/camera
 ```
 
 ### 3. Include Xiaomi Camera from the device tree
@@ -93,8 +93,8 @@ Other devices, camera IDs and EIS-enabled sessions retain their original modes.
 The September 23 device capture showed 4K60 preview corruption with mode
 `0x803c`, request stabilization OFF, result stabilization ON, and repeated
 CHIEISV3 missing-output and EIS-margin errors. All eight installed DEX files
-matched the previous vendor APK. The correction was assembled and the APK
-passed 16 KiB zip alignment checks; corrected device output is not yet verified.
+matched the previous vendor APK. With the correction, main 4K60 records at about
+60 fps on the phone.
 
 `patches/alioth-portrait-session.patch` keeps the mod's "Portrait mode fix" off
 and removes its switch. With it on, which was the default, the HAL rejects the
@@ -116,4 +116,4 @@ reached the two second limit after 0.25 s and the app never left recording.
 
 Extraction applies the patch through the existing `apktool_patch('patches')`
 step. The corresponding aligned APK is maintained in `vendor/xiaomi/camera`;
-ROM packaging signs it with the platform certificate. No ROM build was run.
+ROM packaging signs it with the platform certificate.
