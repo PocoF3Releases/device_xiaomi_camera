@@ -2,7 +2,7 @@
 
 Everything around Xiaomi's camera app that lets it run on Android 17 on the POCO F3, Redmi K40 and Mi 11X (alioth, aliothin): settings, permissions, compatibility code and the patches for the app. The app itself is in a second repository, [vendor_xiaomi_camera](https://gitlab.com/johnmart19/vendor_xiaomi_camera). You need both.
 
-[Build guide](https://github.com/PocoF3Releases) · [Telegram](https://t.me/PocoF3_Updates) · [Camera notes](https://github.com/PocoF3Releases/Agents.md/blob/main/memory/miuicamera.md)
+[Build guide](https://github.com/PocoF3Releases) · [Telegram](https://t.me/PocoF3_Updates) · [Camera notes](https://github.com/PocoF3Releases/Agents.md/blob/main/memory/miuicamera.md) · [Security policy](SECURITY.md)
 
 ## What is different here
 
